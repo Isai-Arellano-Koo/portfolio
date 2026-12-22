@@ -28,7 +28,7 @@ const projects = i18n.language === 'es' ? projectsES : projectsEN
       </h2>
       <div className='flex lg:flex-row flex-wrap gap-10'>
       {projects?.map((project) => {return (
-        <ProjectCard key={project.id} name={t(project.name)} image={project.image} description={t(project.description)} urlDeploy={project.urlDeploy} urlGitHub={project.urlGitHub}/>
+        <ProjectCard key={project.id} name={t(project.name)} image={project.image} description={t(project.description)} urlDeploy={project.urlDeploy} urlGitHub={project.urlGitHub} urlGitHubBackend={project.urlGitHubBackend}/>
       )})}
       </div>
       

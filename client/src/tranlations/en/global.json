@@ -16,7 +16,7 @@
     }
   },
   "about": {
-    "about-text": "I am a web developer and currently studying at ISIL, where I continue to strengthen my skills in full-stack development. I consider myself self-taught and am always learning. I worked at a startup, contributing to the technical development of the project. I enjoy challenges and am always ready to take them on. I also integrate artificial intelligence into my workflow with tools such as Cursor, Antigravity, and Claude Code."
+    "about-text": "I am a Software Engineering graduate from ISIL and a Software Developer experienced in designing and building web applications, REST APIs, modern interfaces, and relational databases. I have worked remotely under agile methodologies (Scrum), participating across the full development lifecycle and supporting technical coordination for the backend team. Self-taught and focused on clean, maintainable, and scalable code, I also integrate AI into my workflow with tools such as Cursor, Antigravity, and Claude Code."
   },
   "experience-2": {
     "title": "Backend Developer",
@@ -37,6 +37,15 @@
     "text": "You can check out more about me and reach out to me through the following platforms:"
   },
   "projectsEN": [
+    {
+      "id": "e4a9f2c1-7b3d-4e8a-9c5b-1f2a3d4e5f6a",
+      "name": "Gran Parrillada Timbó",
+      "image": "/image/gran-parrillada-timbo.png",
+      "description": "Full-stack restaurant management system covering orders, kitchen, inventory, purchases, and analytics for a 30-table grill restaurant. Features role-based access control (admin, waiter, cook, and cashier), dine-in (with table joining and splitting), delivery, and takeout orders, automatic recipe-based ingredient deduction and stock validation, real-time kitchen tickets and notifications via Server-Sent Events (SSE), supplier purchase receipts with Cloudinary image uploads, waste review, and interactive cost, profit, and sales dashboards powered by Apache ECharts. Built with React, TypeScript, Vite, Node.js, Express, PostgreSQL, and Sequelize.",
+      "urlDeploy": "https://systemgranparrilladatimbofrontend-production.up.railway.app/login",
+      "urlGitHub": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_frontend",
+      "urlGitHubBackend": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_backend"
+    },
     {
       "id": "97146066-e609-4784-9f7c-19b5617bb938",
       "name": "Moru App",

@@ -16,7 +16,7 @@
         }
     },
     "about": {
-        "about-text": "Soy desarrollador web y actualmente estudio en ISIL, donde continúo fortaleciendo mis habilidades en desarrollo full-stack. Me considero autodidacta y siempre estoy en constante aprendizaje. Trabajé en una startup, participando en el desarrollo técnico del proyecto. Me gustan los desafíos y siempre estoy dispuesto a afrontarlos. También integro inteligencia artificial en mi flujo de trabajo con herramientas como Cursor, Antigravity y Claude Code."
+        "about-text": "Soy Bachiller Técnico en Ingeniería de Software egresado de ISIL y Desarrollador de Software con experiencia en el diseño y construcción de aplicaciones web, APIs REST, interfaces modernas y gestión de bases de datos relacionales. He trabajado en modalidad remota bajo metodologías ágiles (Scrum), participando en el ciclo completo de desarrollo y apoyando en la coordinación técnica del equipo backend. Me considero autodidacta, orientado a escribir código limpio, mantenible y escalable, e integro inteligencia artificial en mi flujo de trabajo con herramientas como Cursor, Antigravity y Claude Code."
     },
     "experience-2": {
         "title": "Desarrollador Backend",
@@ -37,6 +37,15 @@
         "text": "Puedes conocer más sobre mí y ponerte en contacto conmigo a través de las siguientes plataformas:"
       },
     "projectsES": [
+      {
+        "id": "e4a9f2c1-7b3d-4e8a-9c5b-1f2a3d4e5f6a",
+        "name": "Gran Parrillada Timbó",
+        "image": "/image/gran-parrillada-timbo.png",
+        "description": "Sistema full-stack de gestión integral de pedidos, cocina, inventario, compras y reportes para un restaurante de parrillas de 30 mesas. Cuenta con control de acceso por roles (administrador, mesero, cocinero y cajero), atención en mesa (con unión y separación de mesas), delivery y para llevar, validación y descuento automático de ingredientes por receta, gestión de comandas y notificaciones en tiempo real mediante Server-Sent Events (SSE), registro de comprobantes con fotografía en Cloudinary, control de mermas y reportes interactivos de costos, ganancias y ventas con Apache ECharts. Desarrollado con React, TypeScript, Vite, Node.js, Express, PostgreSQL y Sequelize.",
+        "urlDeploy": "https://systemgranparrilladatimbofrontend-production.up.railway.app/login",
+        "urlGitHub": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_frontend",
+        "urlGitHubBackend": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_backend"
+      },
       {
         "id": "97146066-e609-4784-9f7c-19b5617bb938",
         "name": "Moru App",

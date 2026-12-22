@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaGithub } from 'react-icons/fa';
 
-const ProjectCard = ({ name, description, image, urlGitHub, urlDeploy }) => {
+const ProjectCard = ({ name, description, image, urlGitHub, urlGitHubBackend, urlDeploy }) => {
   const [showFullDescription, setShowFullDescription] = useState(false);
 
   const toggleDescription = () => {
@@ -28,13 +28,36 @@ const ProjectCard = ({ name, description, image, urlGitHub, urlDeploy }) => {
           {showFullDescription ? "Read Less" : "Read More"}
         </button>
       </div>
-      <div className="ml-48">
-        {urlGitHub ? (
-          <Link className="text-3xl" to={urlGitHub} target="_blank">
-            <FaGithub />
+      {urlGitHubBackend ? (
+        <div className="mt-2 flex gap-6 self-end">
+          <Link
+            className="flex items-center gap-2 font-mono text-sm transition-colors hover:text-green"
+            to={urlGitHub}
+            target="_blank"
+            aria-label={`${name} frontend GitHub`}
+          >
+            <FaGithub className="text-3xl" />
+            Frontend
           </Link>
-        ) : null}
-      </div>
+          <Link
+            className="flex items-center gap-2 font-mono text-sm transition-colors hover:text-green"
+            to={urlGitHubBackend}
+            target="_blank"
+            aria-label={`${name} backend GitHub`}
+          >
+            <FaGithub className="text-3xl" />
+            Backend
+          </Link>
+        </div>
+      ) : (
+        <div className="ml-48">
+          {urlGitHub ? (
+            <Link className="text-3xl" to={urlGitHub} target="_blank">
+              <FaGithub />
+            </Link>
+          ) : null}
+        </div>
+      )}
     </div>
   );
 };
