@@ -1,21 +1,31 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 const About = () => {
-  const [t, i18n] = useTranslation("global")
-  return (
-    <div className='text-white pt-40 flex flex-col ml-10 lg:ml-48 mr-10 max-w-6xl'>
-      <h2 className='font-mono text-3xl mb-10 '><span className='text-green font-mono'>01. </span>{t("nav.about-me")}</h2>
-      <div className='flex flex-col lg:flex-row items-center'>
-      <p className='text-3xl lg:leading-[3.5rem] text-color-links max-w-3xl mr-5 mb-10 lg:mb-0'>
-      {t("about.about-text")}
-      </p>
-      <img className="max-w-xs" src='https://res.cloudinary.com/isaiarellano/image/upload/v1772605784/Isa_ofhblz.jpg' alt='isai arellano'/>
-      </div>
-      
-    </div>
-    
-  )
-}
+  const [t] = useTranslation("global");
 
-export default About
+  return (
+    <div className="layout-content max-w-6xl pt-32 lg:pt-40">
+      <h2 className="mb-10 font-mono text-2xl sm:text-3xl md:mb-12">
+        <span className="font-mono text-green">01. </span>
+        {t("nav.about-me")}
+      </h2>
+
+      <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-14">
+        <p className="max-w-3xl font-viet text-lg leading-relaxed text-color-links/95 sm:text-xl sm:leading-8">
+          {t("about.about-text")}
+        </p>
+
+        <div className="flex justify-center lg:shrink-0 lg:justify-start">
+          <img
+            className="max-w-[280px] rounded-2xl object-cover sm:max-w-xs"
+            src="/image/isai.png"
+            alt="Isai Arellano"
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default About;

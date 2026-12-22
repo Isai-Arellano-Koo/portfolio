@@ -1,91 +1,79 @@
 {
-    "nav": {
-        "about-me": "Acerca de mí",
-        "experience": "Experiencia",
-        "projects": "Proyectos",
-        "contact": "Contáctame",
-        "open-menu": "Abrir menú",
-        "close-menu": "Cerrar menú"
+  "nav": {
+    "about-me": "Acerca de mí",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "contact": "Contáctame",
+    "open-menu": "Abrir menú",
+    "close-menu": "Cerrar menú",
+    "navigation": "Navegación",
+    "close": "Cerrar",
+    "language": "Idioma"
+  },
+  "header": {
+    "hello": "Hola, soy",
+    "role": "Full Stack Developer",
+    "background": "Desarrollador Full Stack. Trabajo en backend y frontend, diseñando APIs REST, interfaces dinámicas y modelos de datos, con una mentalidad de calidad y mejora continua.",
+    "buttoms": {
+      "download": "Descarga mi CV",
+      "view": "Mira mi CV"
+    }
+  },
+  "about": {
+    "about-text": "Soy Bachiller Técnico en Ingeniería de Software egresado de ISIL y Desarrollador de Software con experiencia en el diseño y construcción de aplicaciones web, APIs REST, interfaces modernas y gestión de bases de datos relacionales. He trabajado en modalidad remota bajo metodologías ágiles (Scrum), participando en el ciclo completo de desarrollo y apoyando en la coordinación técnica del equipo backend. Me considero autodidacta, orientado a escribir código limpio, mantenible y escalable, e integro inteligencia artificial en mi flujo de trabajo con herramientas como Cursor, Antigravity y Claude Code."
+  },
+  "experience": {
+    "title-moru": "Desarrollador Full Stack en Moru App",
+    "period": "Remoto · sep 2023 – mayo 2024",
+    "description1": "Participé en el desarrollo de MoruApp, una plataforma que simplifica la compra y venta de productos en diferentes ubicaciones de Colombia, con funcionalidades como geolocalización, gestión de usuarios y empresas, y reseñas.",
+    "description2": "Contribuí en la construcción de APIs REST, el desarrollo de interfaces web y la gestión de la base de datos. Trabajé con metodología Scrum y apoyé en la organización de tareas y la coordinación técnica del equipo de backend.",
+    "tec-back": "Experiencia construyendo aplicaciones y sistemas del lado del servidor con:",
+    "tec-front": "Experiencia en el desarrollo del lado del cliente con:",
+    "tec-cloud": "Cloud e infraestructura:",
+    "tec-ai": "IA y asistentes de código:",
+    "tec-ai-desc": "Uso IA de forma consciente para acelerar iteraciones, explorar soluciones, documentar y revisar código, siempre validando, probando y entendiendo lo que integro al proyecto."
+  },
+  "contact": {
+    "text": "Puedes conocer más sobre mí y ponerte en contacto a través de estas plataformas:"
+  },
+  "projects": {
+    "readMore": "Leer más",
+    "readLess": "Leer menos",
+    "viewSite": "Ver sitio"
+  },
+  "projectsES": [
+    {
+      "id": "e4a9f2c1-7b3d-4e8a-9c5b-1f2a3d4e5f6a",
+      "name": "Gran Parrillada Timbó",
+      "image": "/image/gran-parrillada-timbo.png",
+      "description": "Sistema full-stack de gestión integral de pedidos, cocina, inventario, compras y reportes para un restaurante de parrillas de 30 mesas. Cuenta con control de acceso por roles (administrador, mesero, cocinero y cajero), atención en mesa (con unión y separación de mesas), delivery y para llevar, validación y descuento automático de ingredientes por receta, gestión de comandas y notificaciones en tiempo real mediante Server-Sent Events (SSE), registro de comprobantes con fotografía en Cloudinary, control de mermas y reportes interactivos de costos, ganancias y ventas con Apache ECharts. Desarrollado con React, TypeScript, Vite, Node.js, Express, PostgreSQL y Sequelize.",
+      "urlDeploy": "https://systemgranparrilladatimbofrontend-production.up.railway.app/login",
+      "urlGitHub": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_frontend",
+      "urlGitHubBackend": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_backend"
     },
-    "header": {
-        "hello": "Hola!, soy",
-        "background": "Soy de Perú y disfruto programar y todo lo relacionado con el mundo tecnológico. Siempre estoy en constante aprendizaje, explorando todo lo que pueda sumar para mi desarrollo en este mundo de la programacion.",
-        "buttoms": {
-            "download": "Descarga mi CV",
-            "view": "Mira mi CV"
-        }
+    {
+      "id": "859f4a12-e4aa-4252-b54f-9effe4fa53dd",
+      "name": "Creador y Gestor de Formatos",
+      "image": "/formats-manager.png",
+      "description": "Aplicación web para crear, editar y gestionar formatos personalizados en una interfaz tipo hoja de cálculo. Incluye organización por carpetas, control de versiones y exportación. Se comunica con servicios por HTTP y guarda y consume información de una base de datos en tiempo real, con un flujo pensado para equipos que necesitan estandarizar procesos operativos con rapidez.",
+      "urlDeploy": "https://systemformatscdm-production.up.railway.app/records/a7c182f0-802f-49f7-9764-f32284dd041c",
+      "urlGitHub": "https://github.com/Isai-Arellano-Koo/system_formats_cdm"
     },
-    "about": {
-        "about-text": "Soy Bachiller Técnico en Ingeniería de Software egresado de ISIL y Desarrollador de Software con experiencia en el diseño y construcción de aplicaciones web, APIs REST, interfaces modernas y gestión de bases de datos relacionales. He trabajado en modalidad remota bajo metodologías ágiles (Scrum), participando en el ciclo completo de desarrollo y apoyando en la coordinación técnica del equipo backend. Me considero autodidacta, orientado a escribir código limpio, mantenible y escalable, e integro inteligencia artificial en mi flujo de trabajo con herramientas como Cursor, Antigravity y Claude Code."
+    {
+      "id": "97146066-e609-4784-9f7c-19b5617bb938",
+      "name": "Moru App",
+      "image": "https://res.cloudinary.com/isaiarellano/image/upload/v1699342338/projects%20image/MoruApp_j6k26r.png",
+      "description": "Plataforma que simplifica la compra y venta de productos en distintas ubicaciones de Colombia. Incluye geolocalización, gestión de usuarios y empresas, y reseñas. Está construida con Node.js, Sequelize y React.",
+      "urlDeploy": "https://moru.com.co/",
+      "urlGitHub": null
     },
-    "experience-2": {
-        "title": "Desarrollador Backend",
-        "description1": "Tengo experiencia en el desarrollo de aplicaciones y sistemas en el lado del servidor utilizando JavaScript, PHP y una variedad de tecnologías y frameworks."
-    },
-    "experience": {
-        "title-moru": "Desarrollador de software",
-        "description1": "Trabajé como desarrollador freelance en una aplicacion de e-commerce",
-        "description2": "Como desarrollador siempre trato de asegurarme de mantener un entorno que ofrezca una excelente experiencia al usuario y, sobre todo, sea seguro.",
-        "tec-back": "Tengo experiencia en construir aplicaciones y sistemas del lado del servidor utilizando:",
-        "tec-database": "También tengo experiencia en bases de datos utilizando:",
-        "tec-cloud": "Habilidades en la nube:",
-        "tec-front": "También estoy familiarizado con tecnologías y frameworks para el desarrollo del lado del cliente:",
-        "tec-ai": "IA y asistentes de código:",
-        "tec-ai-desc": "Uso IA de forma consciente para acelerar iteraciones, explorar soluciones, documentar y revisar código; siempre validando, probando y entendiendo lo que integro al proyecto."
-    },
-    "contact": {
-        "text": "Puedes conocer más sobre mí y ponerte en contacto conmigo a través de las siguientes plataformas:"
-      },
-    "projectsES": [
-      {
-        "id": "e4a9f2c1-7b3d-4e8a-9c5b-1f2a3d4e5f6a",
-        "name": "Gran Parrillada Timbó",
-        "image": "/image/gran-parrillada-timbo.png",
-        "description": "Sistema full-stack de gestión integral de pedidos, cocina, inventario, compras y reportes para un restaurante de parrillas de 30 mesas. Cuenta con control de acceso por roles (administrador, mesero, cocinero y cajero), atención en mesa (con unión y separación de mesas), delivery y para llevar, validación y descuento automático de ingredientes por receta, gestión de comandas y notificaciones en tiempo real mediante Server-Sent Events (SSE), registro de comprobantes con fotografía en Cloudinary, control de mermas y reportes interactivos de costos, ganancias y ventas con Apache ECharts. Desarrollado con React, TypeScript, Vite, Node.js, Express, PostgreSQL y Sequelize.",
-        "urlDeploy": "https://systemgranparrilladatimbofrontend-production.up.railway.app/login",
-        "urlGitHub": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_frontend",
-        "urlGitHubBackend": "https://github.com/Isai-Arellano-Koo/system_gran_parrillada_timbo_backend"
-      },
-      {
-        "id": "97146066-e609-4784-9f7c-19b5617bb938",
-        "name": "Moru App",
-        "image": "https://res.cloudinary.com/isaiarellano/image/upload/v1699342338/projects%20image/MoruApp_j6k26r.png",
-        "description": "MoruApp es una plataforma que simplifica la compra y venta de una variedad de productos en diferentes ubicaciones en Colombia, ofreciendo características como geolocalización, gestión de usuarios y empresas, y reseñas, entre otros. La aplicación está impulsada por tecnologías como Node.js, Sequelize, ReactJS, y más, ofreciendo una experiencia de compra en línea optimizada.",
-        "urlDeploy": "https://moru.com.co/",
-        "urlGitHub": null
-      },
-      {
+    {
       "id": "bb3e1459-999f-4fc4-9257-c6e7b15c3b99",
       "name": "Bookifa",
-      "image": "/image/bookifa.jpeg",
-      "description": "Bookifa es una aplicación de biblioteca virtual que permite a los usuarios explorar un amplio y organizado catálogo de libros de manera intuitiva y eficiente. La plataforma cuenta con un sistema de roles, mediante el cual los usuarios autorizados pueden publicar, actualizar y eliminar libros, garantizando una correcta gestión del contenido. Además, Bookifa incorpora un carrito de compras, que permite a los usuarios seleccionar y gestionar los libros de su interés antes de completar una adquisición. Para mejorar el rendimiento y la experiencia del usuario, la aplicación utiliza técnicas como lazy loading, lo que optimiza la carga de contenido al mostrar únicamente los elementos necesarios en cada momento. La aplicación está diseñada con un enfoque en la usabilidad, el rendimiento y la seguridad, ofreciendo una experiencia fluida tanto para usuarios finales como para administradores del sistema.",
-      "urlDeploy": "https://books-isil-isai.netlify.app/",
+      "image": "/image/bokifa.png",
+      "description": "Librería virtual con inicio de sesión, filtros por categoría, ordenación y paginación del catálogo, y CRUD de libros para usuarios autorizados. Incluye favoritos y carrito de compras, y usa lazy loading para optimizar la carga del contenido.",
+      "urlDeploy": "https://books-isil-isai.netlify.app/tiendaadmin",
       "urlGitHub": "https://github.com/Isai-Arellano-Koo/books_isil"
-      },
-      {
-        "id": "c22571a0-88dc-4e51-ac1c-65aee957676a",
-        "name": "Cotizador de Criptomonedas",
-        "image": "https://res.cloudinary.com/isaiarellano/image/upload/v1699043075/projects%20image/project_dwylg6.webp",
-        "description": "Esta aplicación de cotización de criptomonedas se conecta a la API de CryptoCompare para proporcionar cotizaciones de valor de criptomonedas en tiempo real. Permite a los usuarios comparar estos valores con varias monedas fiduciarias, como el Sol peruano, el Dólar estadounidense, los Pesos mexicanos, y más. Mantente actualizado sobre los precios de las criptomonedas en diferentes países con facilidad.",
-        "urlDeploy": "https://cotizador-cripto-iak.netlify.app",
-        "urlGitHub": "https://github.com/Isai-Arellano-Koo/cotizador-crypto"
-      },
-      {
-        "id": "be74a8a0-502f-415b-9e71-73de8ae53128",
-        "name": "Pokemon",
-        "image": "https://res.cloudinary.com/isaiarellano/image/upload/v1699043078/projects%20image/project2_sljjiu.webp",
-        "description": "Este proyecto Pokémon es una aplicación web que utiliza ReactJS, Redux y Vite en el frontend, junto con Node, Express y Sequelize en el backend. Se conecta a la PokeAPI para mostrar información detallada sobre Pokémon y permite la creación de nuevos Pokémon con validaciones en tiempo real. La base de datos PostgreSQL almacena los datos y los estilos visuales se implementan utilizando módulos CSS, proporcionando una experiencia de usuario atractiva y eficiente.",
-        "urlDeploy": "https://pi-pokemon-isai.vercel.app/",
-        "urlGitHub": "https://github.com/Isai-Arellano-Koo/Pokemon-PI"
-      },
-      {
-        "id": "c6a3acd5-0995-4709-abeb-a701a9712c41",
-        "name": "Control de Presupuesto",
-        "image": "https://res.cloudinary.com/isaiarellano/image/upload/v1699043076/projects%20image/project3_xdo5wy.webp",
-        "description": "Este proyecto de React es un administrador de presupuestos que cuenta con un gráfico circular para una visualización fácil de tu presupuesto restante. Te permite agregar presupuestos, gastos y categorías, y utiliza el localStorage para almacenar los datos. Una herramienta práctica para gestionar tus finanzas personales.",
-        "urlDeploy": "https://control-presupuestos-react-iak.netlify.app",
-        "urlGitHub": "https://github.com/Isai-Arellano-Koo/control-presupuesto-react"
-      }
-    ]
-  }
-  
+    }
+  ]
+}

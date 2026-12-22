@@ -7,16 +7,9 @@ const Nav = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (!isMobileMenuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setIsMobileMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
     };
   }, [isMobileMenuOpen]);
 
@@ -27,88 +20,95 @@ const Nav = () => {
     }
   };
 
-  const mobileNavItems = [
-    { id: "about", href: "#about", num: "01.", label: t("nav.about-me") },
-    { id: "experience", href: "#experience", num: "02.", label: t("nav.experience") },
-    { id: "projects", href: "#projects", num: "03.", label: t("nav.projects") },
-    { id: "contact", href: "#contact", num: "04.", label: t("nav.contact") },
+  const mobileLinks = [
+    ["about", "01.", t("nav.about-me"), "#about"],
+    ["experience", "02.", t("nav.experience"), "#experience"],
+    ["projects", "03.", t("nav.projects"), "#projects"],
+    ["contact", "04.", t("nav.contact"), "#contact"],
   ];
 
   return (
     <>
-      <header className="fixed top-0 z-[100] flex w-full items-center justify-between bg-blue-light/95 px-4 py-3 text-color-links shadow-sm shadow-black/20 backdrop-blur-md lg:justify-around lg:p-10">
-        <div className="min-w-0 flex-1 lg:flex-none">
-          <a href="#home" onClick={() => handleLinkClick("")}>
-            <h1 className="mt-0 truncate text-base font-mono text-green sm:text-lg lg:mt-0">
+      <header className="fixed top-0 z-30 w-full border-b border-white/[0.06] bg-blue-light/90 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-[min(100%,92rem)] items-center justify-between gap-6 px-5 py-3 text-color-links sm:px-10 lg:px-14 lg:py-5 xl:px-16">
+          <a
+            href="#home"
+            onClick={() => handleLinkClick("")}
+            className="min-w-0 shrink"
+          >
+            <span className="font-mono text-xs tracking-wide text-green sm:text-sm md:text-base">
               ISAI ARELLANO KOO
-            </h1>
+            </span>
           </a>
-        </div>
-        <nav className="hidden items-center lg:flex" aria-label="Principal">
-          <a
-            className={`mr-10 font-mono transition-colors ${
-              activeLink === "about" ? "text-green" : "hover:text-white"
-            }`}
-            onClick={() => handleLinkClick("about")}
-            href="#about"
-          >
-            <span className="text-green">01. </span>
-            {t("nav.about-me")}
-          </a>
-          <a
-            className={`mr-10 font-mono transition-colors ${
-              activeLink === "experience" ? "text-green" : "hover:text-white"
-            }`}
-            href="#experience"
-            onClick={() => handleLinkClick("experience")}
-          >
-            <span className="text-green">02. </span>
-            {t("nav.experience")}
-          </a>
-          <a
-            className={`mr-10 font-mono transition-colors ${
-              activeLink === "projects" ? "text-green" : "hover:text-white"
-            }`}
-            href="#projects"
-            onClick={() => handleLinkClick("projects")}
-          >
-            <span className="text-green">03. </span>
-            {t("nav.projects")}
-          </a>
-          <a
-            className={`mr-10 font-mono transition-colors ${
-              activeLink === "contact" ? "text-green" : "hover:text-white"
-            }`}
-            href="#contact"
-            onClick={() => handleLinkClick("contact")}
-          >
-            <span className="text-green">04. </span>
-            {t("nav.contact")}
-          </a>
-        </nav>
-        <div className="flex shrink-0 items-center justify-end lg:hidden">
+          <nav className="hidden flex-1 items-center justify-center gap-8 xl:gap-12 lg:flex">
+            <a
+              className={`whitespace-nowrap font-mono text-sm transition-colors ${
+                activeLink === "about" ? "text-green" : "hover:text-white"
+              }`}
+              onClick={() => handleLinkClick("about")}
+              href="#about"
+            >
+              <span className="text-green">01. </span>
+              {t("nav.about-me")}
+            </a>
+            <a
+              className={`whitespace-nowrap font-mono text-sm transition-colors ${
+                activeLink === "experience" ? "text-green" : "hover:text-white"
+              }`}
+              href="#experience"
+              onClick={() => handleLinkClick("experience")}
+            >
+              <span className="text-green">02. </span>
+              {t("nav.experience")}
+            </a>
+            <a
+              className={`whitespace-nowrap font-mono text-sm transition-colors ${
+                activeLink === "projects" ? "text-green" : "hover:text-white"
+              }`}
+              href="#projects"
+              onClick={() => handleLinkClick("projects")}
+            >
+              <span className="text-green">03. </span>
+              {t("nav.projects")}
+            </a>
+            <a
+              className={`whitespace-nowrap font-mono text-sm transition-colors ${
+                activeLink === "contact" ? "text-green" : "hover:text-white"
+              }`}
+              href="#contact"
+              onClick={() => handleLinkClick("contact")}
+            >
+              <span className="text-green">04. </span>
+              {t("nav.contact")}
+            </a>
+          </nav>
+          <div className="hidden w-[200px] shrink-0 lg:block" aria-hidden="true" />
+
           <button
             type="button"
-            id="mobile-menu-button"
-            className="relative flex h-11 w-11 flex-col items-center justify-center rounded-md border border-green/40 text-green transition hover:border-green hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-green focus-visible:ring-offset-2 focus-visible:ring-offset-blue-primary"
+            className="relative z-[60] flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-green transition-colors hover:border-green/50 hover:bg-white/[0.07] lg:hidden"
+            onClick={() => setIsMobileMenuOpen((o) => !o)}
             aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-menu-panel"
             aria-label={isMobileMenuOpen ? t("nav.close-menu") : t("nav.open-menu")}
-            onClick={() => setIsMobileMenuOpen((open) => !open)}
           >
+            <span className="sr-only">Menú</span>
             <span
-              className={`block h-0.5 w-6 rounded-full bg-current transition-transform duration-200 ${
-                isMobileMenuOpen ? "translate-y-1.5 rotate-45" : ""
+              className={`absolute left-1/2 top-[17px] block h-0.5 w-6 -translate-x-1/2 rounded-full bg-green transition-all duration-300 ease-out ${
+                isMobileMenuOpen
+                  ? "top-1/2 -translate-y-1/2 rotate-45"
+                  : ""
               }`}
             />
             <span
-              className={`my-1.5 block h-0.5 w-6 rounded-full bg-current transition-opacity duration-200 ${
+              className={`absolute left-1/2 top-1/2 block h-0.5 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-green transition-opacity duration-200 ${
                 isMobileMenuOpen ? "opacity-0" : "opacity-100"
               }`}
             />
             <span
-              className={`block h-0.5 w-6 rounded-full bg-current transition-transform duration-200 ${
-                isMobileMenuOpen ? "-translate-y-1.5 -rotate-45" : ""
+              className={`absolute left-1/2 top-[29px] block h-0.5 w-6 -translate-x-1/2 rounded-full bg-green transition-all duration-300 ease-out ${
+                isMobileMenuOpen
+                  ? "top-1/2 -translate-y-1/2 -rotate-45"
+                  : ""
               }`}
             />
           </button>
@@ -116,52 +116,88 @@ const Nav = () => {
       </header>
 
       <div
-        className={`fixed inset-0 z-[90] bg-blue-primary/75 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
-          isMobileMenuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 z-40 lg:hidden transition-[opacity,visibility] duration-300 ease-out ${
+          isMobileMenuOpen
+            ? "visible opacity-100"
+            : "invisible opacity-0 pointer-events-none"
         }`}
+        role="dialog"
+        aria-modal="true"
         aria-hidden={!isMobileMenuOpen}
-        onClick={() => setIsMobileMenuOpen(false)}
-      />
-
-      <aside
-        id="mobile-menu-panel"
-        className={`fixed right-0 top-0 z-[100] flex h-full w-[min(18rem,88vw)] flex-col border-l border-green/20 bg-blue-light/98 py-24 pl-6 pr-5 shadow-[-8px_0_32px_rgba(0,0,0,0.35)] backdrop-blur-md transition-transform duration-300 ease-out lg:hidden ${
-          isMobileMenuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
-        }`}
-        aria-hidden={!isMobileMenuOpen}
-        tabIndex={isMobileMenuOpen ? undefined : -1}
       >
-        <nav className="flex flex-col gap-1 font-mono" aria-label="Móvil">
-          {mobileNavItems.map(({ id, href, num, label }) => (
-            <a
-              key={id}
-              className={`rounded-md px-3 py-3 text-color-links transition-colors hover:bg-white/5 hover:text-white ${
-                activeLink === id ? "text-green" : ""
-              }`}
-              href={href}
-              onClick={() => handleLinkClick(id)}
+        <button
+          type="button"
+          className="absolute inset-0 bg-[#050d18]/75 backdrop-blur-sm"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-label={t("nav.close-menu")}
+        />
+        <aside
+          className={`absolute right-0 top-0 flex h-full w-full max-w-[20rem] flex-col border-l border-green/15 bg-[#0b1a30]/98 shadow-nav-drawer backdrop-blur-xl transition-transform duration-300 ease-out sm:max-w-[22rem] ${
+            isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 pt-20">
+            <span className="font-mono text-xs text-green/90">{t("nav.navigation")}</span>
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-1.5 font-mono text-xs text-color-links transition-colors hover:bg-white/10 hover:text-white"
             >
-              <span className="text-green">{num}</span> {label}
-            </a>
-          ))}
-        </nav>
-        <div className="mt-8 flex gap-3 border-t border-green/15 pt-6">
-          <button
-            type="button"
-            onClick={() => i18n.changeLanguage("en")}
-            className="rounded-md border border-green px-4 py-2 text-sm text-color-links transition hover:border-color-links hover:text-white"
-          >
-            EN
-          </button>
-          <button
-            type="button"
-            onClick={() => i18n.changeLanguage("es")}
-            className="rounded-md border border-green px-4 py-2 text-sm text-color-links transition hover:border-color-links hover:text-white"
-          >
-            ES
-          </button>
-        </div>
-      </aside>
+              {t("nav.close")}
+            </button>
+          </div>
+          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-6">
+            {mobileLinks.map(([key, num, label, href], i) => (
+              <a
+                key={key}
+                href={href}
+                onClick={() => handleLinkClick(key)}
+                style={{ transitionDelay: isMobileMenuOpen ? `${40 + i * 45}ms` : "0ms" }}
+                className={`rounded-xl border border-transparent px-4 py-3.5 font-mono text-sm transition-all duration-300 ${
+                  isMobileMenuOpen
+                    ? "translate-x-0 opacity-100"
+                    : "translate-x-4 opacity-0"
+                } ${
+                  activeLink === key
+                    ? "border-green/25 bg-green/10 text-green"
+                    : "text-color-links hover:border-white/10 hover:bg-white/[0.04] hover:text-white"
+                }`}
+              >
+                <span className="text-green">{num}</span> {label}
+              </a>
+            ))}
+          </nav>
+          <div className="border-t border-white/10 px-5 py-6">
+            <p className="mb-3 font-mono text-xs uppercase tracking-wider text-gray-500">
+              {t("nav.language")}
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => i18n.changeLanguage("en")}
+                className={`flex-1 rounded-xl border py-2.5 font-mono text-sm transition-colors ${
+                  i18n.language === "en"
+                    ? "border-green/50 bg-green/10 text-green"
+                    : "border-white/15 text-gray-400 hover:border-white/25 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => i18n.changeLanguage("es")}
+                className={`flex-1 rounded-xl border py-2.5 font-mono text-sm transition-colors ${
+                  i18n.language === "es"
+                    ? "border-green/50 bg-green/10 text-green"
+                    : "border-white/15 text-gray-400 hover:border-white/25 hover:text-white"
+                }`}
+              >
+                ES
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
     </>
   );
 };

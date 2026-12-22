@@ -1,145 +1,104 @@
 import { useTranslation } from "react-i18next";
-import ExpressSVG from "../IconosSVG/backendIcons/ExpressSVG";
+import { SiAmazonaws, SiOpenjdk, SiSpringboot, SiTypescript } from "react-icons/si";
 import JavaScriptSVG from "../IconosSVG/backendIcons/JavaScriptSVG";
 import NodeSVG from "../IconosSVG/backendIcons/NodeSVG";
-import SequelizeSVG from "../IconosSVG/backendIcons/SequelizeSVG";
-import JWTSVG from "../IconosSVG/backendIcons/JWTSVG";
-import Cloudinary from "../IconosSVG/backendIcons/Cloudinary";
-import PostgresSVG from "../IconosSVG/databaseIcons/PostgresSVG";
-import MySqlSVG from "../IconosSVG/databaseIcons/MySqlSVG";
-import GraphqlSVG from "../IconosSVG/databaseIcons/GraphqlSVG";
-import MongoDBSVG from "../IconosSVG/databaseIcons/MongoDBSVG";
 import ReactSVG from "../IconosSVG/frontendIcons/ReactSVG";
-import ReduxSVG from "../IconosSVG/frontendIcons/ReduxSVG";
-import TailwindSVG from "../IconosSVG/frontendIcons/TailwindSVG";
 import AngularSVG from "../IconosSVG/frontendIcons/AngularSVG";
-import GithubSVG from "../IconosSVG/extraIcons/GithubSVG";
-import NotionSVG from "../IconosSVG/extraIcons/NotionSVG";
-import Phyton from "../IconosSVG/backendIcons/Phyton";
-import JavaSVG from "../IconosSVG/backendIcons/JavaSVG";
-import AWSSVG from "../IconosSVG/backendIcons/AWSSVG";
-import PHPSVG from "../IconosSVG/backendIcons/PHPSVG";
+
+const SkillTile = ({ children, label }) => (
+  <div className="group flex w-[7.25rem] flex-col items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-4 transition-all duration-300 hover:border-green/35 hover:bg-white/[0.04] hover:shadow-glow-sm sm:w-[7.5rem]">
+    <div className="flex h-14 w-14 items-center justify-center text-white/90 [&_svg]:max-h-[3.25rem] [&_svg]:max-w-[3.25rem] group-hover:scale-[1.03] transition-transform">
+      {children}
+    </div>
+    <span className="text-center font-mono text-xs leading-snug text-color-links/90 group-hover:text-green transition-colors">
+      {label}
+    </span>
+  </div>
+);
+
+const SkillGrid = ({ children }) => (
+  <div className="mt-8 flex flex-wrap justify-start gap-3 sm:gap-4">{children}</div>
+);
+
+const SectionLabel = ({ children }) => (
+  <p className="border-l-2 border-green/40 pl-4 font-mono text-base text-green sm:text-lg">
+    {children}
+  </p>
+);
 
 const Experience = () => {
-  const [t, i18n] = useTranslation("global");
+  const [t] = useTranslation("global");
   return (
-    <div className="text-white pt-40 flex flex-col ml-10 lg:ml-48 mr-10 max-w-6xl">
-      <h2 className="font-mono text-3xl mb-10 ">
-        <span className="text-green font-mono">02. </span>
+    <div className="layout-content max-w-6xl pt-32 lg:pt-40">
+      <h2 className="mb-10 font-mono text-2xl sm:text-3xl md:mb-12">
+        <span className="font-mono text-green">02. </span>
         {t("nav.experience")}
       </h2>
-      <div className="ml-5">
-        <div>
-          <div>
-            <h2 className="text-3xl mb-5">{t("experience-2.title")}</h2>
-            <p className="text-xl mb-10">{t("experience-2.description1")}</p>
-          </div>
-          <div>
-            <h2 className="text-3xl mb-5">{t("experience.title-moru")}</h2>
-            <p className="text-xl mb-5">{t("experience.description1")}</p>
-            <p className="text-xl mb-10">{t("experience.description2")}</p>
-          </div>
+      <div className="space-y-14">
+        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 text-left shadow-card sm:p-8">
+          <p className="font-mono text-sm tracking-wide text-green">
+            {t("experience.period")}
+          </p>
+          <h3 className="mt-2 font-viet text-xl text-white sm:text-2xl md:text-3xl">
+            {t("experience.title-moru")}
+          </h3>
+          <p className="mt-4 font-viet text-base leading-relaxed text-color-links/90 sm:text-lg">
+            {t("experience.description1")}
+          </p>
+          <p className="mt-4 font-viet text-base leading-relaxed text-color-links/90 sm:text-lg">
+            {t("experience.description2")}
+          </p>
         </div>
 
-        <div className="max-w-4xl mr-5 mb-10">
-          <p className="text-xl text-green">{t("experience.tec-back")}</p>
-          <div className="mt-14 flex flex-wrap gap-x-16 gap-y-10">
-            <span className="flex max-w-28 flex-col items-center gap-2 text-center transition-colors hover:text-green">
+        <div>
+          <SectionLabel>{t("experience.tec-back")}</SectionLabel>
+          <SkillGrid>
+            <SkillTile label="JavaScript">
               <JavaScriptSVG />
-              JavaScript
-            </span>
-            <span className="flex max-w-28 flex-col items-center gap-2 text-center transition-colors hover:text-green">
+            </SkillTile>
+            <SkillTile label="TypeScript">
+              <SiTypescript className="h-14 w-14 text-[#3178C6]" aria-hidden />
+            </SkillTile>
+            <SkillTile label="Java">
+              <SiOpenjdk className="h-14 w-14 text-[#f89820]" aria-hidden />
+            </SkillTile>
+            <SkillTile label="Spring Boot">
+              <SiSpringboot className="h-14 w-14 text-[#6DB33F]" aria-hidden />
+            </SkillTile>
+            <SkillTile label="Node.js">
               <NodeSVG />
-              Node.js
-            </span>
-            <span className="flex max-w-20 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <ExpressSVG />
-              Express
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <SequelizeSVG />
-              Sequelize
-            </span>
-            <span className="flex max-w-28 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <JWTSVG />
-              Json Web Token
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <Cloudinary />
-              Cloudinary
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <Phyton />
-              Phyton
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <JavaSVG />
-              Java
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <PHPSVG />
-              PHP
-            </span>
-          </div>
+            </SkillTile>
+          </SkillGrid>
         </div>
-        <div className=" max-w-3xl mr-5 mb-10">
-          <p className="text-xl text-green">{t("experience.tec-database")}</p>
-          <div className="mt-14 flex flex-wrap gap-x-16 gap-y-10">
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <PostgresSVG />
-              Postgres
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <MySqlSVG />
-              MySql
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <GraphqlSVG />
-              Graphql
-            </span>
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <MongoDBSVG />
-              MongoDB
-            </span>
-          </div>
-        </div>
-        <div className="max-w-3xl mb-10 mr-5">
-          <p className="text-xl text-green">{t("experience.tec-cloud")}</p>
-          <div className="mt-14 flex flex-wrap gap-x-16 gap-y-10">
-            <span className="flex max-w-24 flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <AWSSVG />
-              AWS
-            </span>
-          </div>
-        </div>
-        <div className="max-w-3xl mb-10">
-          <p className="text-xl text-green">{t("experience.tec-front")}</p>
-          <div className="mt-14 flex flex-wrap items-center gap-x-14 gap-y-10">
-            <span className="flex flex-col items-center gap-2 text-center transition-colors hover:text-green">
+
+        <div>
+          <SectionLabel>{t("experience.tec-front")}</SectionLabel>
+          <SkillGrid>
+            <SkillTile label="React">
               <ReactSVG />
-              React Js
-            </span>
-            <span className="flex flex-col items-center gap-2 text-center transition-colors hover:text-green">
+            </SkillTile>
+            <SkillTile label="Angular">
               <AngularSVG />
-              Angular
-            </span>
-            <span className="flex flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <ReduxSVG />
-              Redux
-            </span>
-            <span className="flex flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <TailwindSVG />
-              Tailwind CSS
-            </span>
-          </div>
+            </SkillTile>
+          </SkillGrid>
         </div>
-        <div className="max-w-3xl mb-10 mr-5">
-          <p className="text-xl text-green">{t("experience.tec-ai")}</p>
-          <p className="mt-4 max-w-3xl text-lg text-color-links">
+
+        <div>
+          <SectionLabel>{t("experience.tec-cloud")}</SectionLabel>
+          <SkillGrid>
+            <SkillTile label="AWS">
+              <SiAmazonaws className="h-14 w-14 text-[#FF9900]" aria-hidden />
+            </SkillTile>
+          </SkillGrid>
+        </div>
+
+        <div>
+          <SectionLabel>{t("experience.tec-ai")}</SectionLabel>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-color-links/90 sm:text-lg">
             {t("experience.tec-ai-desc")}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {["Cursor", "Antigravity", "Claude Code"].map((tool) => (
+          <div className="mt-6 flex flex-wrap gap-3">
+            {["Cursor"].map((tool) => (
               <span
                 key={tool}
                 className="rounded-md border border-green/35 bg-blue-primary/40 px-4 py-2 font-mono text-sm text-color-links transition-colors hover:border-green hover:text-green"
@@ -149,19 +108,7 @@ const Experience = () => {
             ))}
           </div>
         </div>
-        <div className="max-w-3xl mr-5">
-          <p className="text-xl text-green">Extras:</p>
-          <div className="mt-14 flex flex-wrap items-center gap-x-14 gap-y-10">
-            <span className="flex flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <GithubSVG />
-              Github - Github Flow
-            </span>
-            <span className="flex flex-col items-center gap-2 text-center transition-colors hover:text-green">
-              <NotionSVG />
-              Notion
-            </span>
-          </div>
-        </div>
+
       </div>
     </div>
   );
